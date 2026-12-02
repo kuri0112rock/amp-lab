@@ -608,7 +608,7 @@ section.enter{animation:enter .45s cubic-bezier(.2,.8,.2,1)}
 /* right knobs */
 .hr{align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:10px}
 .hrhd{display:flex;align-items:center;justify-content:space-between;padding:0 6px}
-.tgl{border-radius:20px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:var(--muted);font-family:var(--f-hero);font-size:12px;letter-spacing:.14em;padding:5px 14px;transition:all .25s}
+.tgl{border-radius:20px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:var(--muted);font-family:var(--f-hero);font-size:12px;letter-spacing:.14em;padding:5px 14px;transition:background-color .2s,color .2s,border-color .2s}
 .tgl[aria-pressed="true"]{background:linear-gradient(135deg,#bababa,#9d9d9d);border-color:transparent;color:#fff;box-shadow:0 4px 16px rgba(255,255,255,.45)}
 .hknobs{display:grid;grid-template-columns:1fr 1fr;gap:26px 10px;justify-items:center}
 .hknobs .knob{width:auto;gap:8px;animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
@@ -674,6 +674,139 @@ input::placeholder,textarea::placeholder{color:rgba(233,235,236,.42);opacity:1}
 /* laptop widths (e.g. 1920x1080 at 150% scaling = 1280 px): keep all 8 chain blocks and the hero chain on screen */
 @media (max-width:1400px){ .blk{flex-basis:88px;padding:8px 6px 7px} .blk+.blk{margin-left:10px} .blk+.blk::before{left:-10px;width:10px} }
 @media (min-width:761px) and (max-width:1180px){ .hchain{gap:10px} .htiles{gap:4px} .htile{font-size:12px} .htile .tb{width:60px;height:50px} .htile[aria-pressed="true"] .tb{width:68px;height:56px} .hout b{font-size:24px} .hmeter{height:90px} }
+/* =====================================================================
+   THEME v3 (2026-12-02): design-guide pass (hallmark / ui-ux-pro-max / taste-skill)
+   Posture: restrained. Warm graphite surfaces, one orange signal for the
+   current selection, ON states and the primary action. Elevation by lightness,
+   no glass blur, no static glows (light only follows the output level),
+   labels in the UI face without wide tracking, 12px minimum functional text,
+   motion = state only (transform / opacity), no idle loops.
+   ===================================================================== */
+:root{
+  --c-paper:#141210; --c-paper2:#1c1a17; --c-paper3:#25221e; --c-paper4:#2f2b26;
+  --c-rule:#36312c; --c-rule2:#4a443e;
+  --c-ink:#f2ede8; --c-ink2:#cdc4bc; --c-dim:#a0958c;
+  --c-accent:#9d9d9d; --c-accent2:#bababa; --c-accent-ink:#1c0e04; --c-accent-well:rgba(255,255,255,.13);
+  --bg:var(--c-paper); --panel:var(--c-paper2); --panel2:var(--c-paper3); --panel3:var(--c-paper4);
+  --line:var(--c-rule); --line2:var(--c-rule2); --text:var(--c-ink); --muted:var(--c-ink2); --dim:var(--c-dim);
+  --orange:var(--c-accent); --orange2:var(--c-accent2); --orange-bg:var(--c-accent-well);
+  --glass:var(--c-paper2);
+  --f-ui:"Outfit","Noto Sans JP",system-ui,sans-serif; --f-cond:var(--f-ui); --f-hero:var(--f-ui);
+  --r:12px; --r-ctl:8px;
+  --dur-micro:120ms; --dur-short:200ms; --ease:cubic-bezier(.2,.8,.2,1); --ease-enter:cubic-bezier(.22,1,.36,1);
+}
+html,body{overflow-x:clip}
+body{background:var(--c-paper);overflow-x:clip}
+:focus-visible{outline:2px solid var(--c-accent2);outline-offset:2px}
+/* canvas: solid, no drifting blobs */
+.bgfx{background:var(--c-paper)}
+.bgfx .b1,.bgfx .b2,.bgfx .b3{display:none}
+.app{background:var(--c-paper);border:1px solid var(--c-rule);border-radius:16px;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.box{background:var(--c-paper2);border:1px solid var(--c-rule);border-radius:var(--r);box-shadow:none}
+select option{background:var(--c-paper3);color:var(--c-ink)}
+/* rail: second neutral, accent marks the current screen only */
+.rail{background:var(--c-paper2);border-right:1px solid var(--c-rule)}
+.rlogo{color:var(--c-accent);filter:none}
+.rail button{color:var(--c-ink2);font-weight:400;transition:color var(--dur-short) var(--ease)}
+.rail .ri{transition:background-color var(--dur-short) var(--ease),transform var(--dur-short) var(--ease)}
+.rail button:hover .ri{background:var(--c-paper4)}
+.rail button[aria-selected="true"] .ri{background:var(--c-accent);color:var(--c-accent-ink);box-shadow:none}
+.rail button[aria-selected="true"]{color:var(--c-ink);font-weight:500}
+/* top bar */
+.brand b{font-weight:300;color:var(--c-ink)}
+.brand small{font-size:12px;letter-spacing:.06em;color:var(--c-dim)}
+.pager{background:var(--c-paper3);border:1px solid var(--c-rule)}
+.pager button{width:44px;height:44px;color:var(--c-ink)}
+.pager button:hover,.hamb:hover{background:var(--c-paper4)}
+.hamb{background:var(--c-paper3);border:1px solid var(--c-rule);color:var(--c-ink)}
+.top .btn,.top .pwr{border-radius:var(--r-ctl);background:var(--c-paper3);border-color:var(--c-rule2);min-height:40px}
+.pwr[aria-pressed="true"]{border-color:var(--c-accent);color:var(--c-accent2);box-shadow:none}
+.qmenu{background:var(--c-paper3);border:1px solid var(--c-rule2);backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:var(--r)}
+.qmenu button{border-radius:var(--r-ctl)}
+.qmenu button:hover{background:var(--c-paper4)}
+.msg{background:var(--c-paper2);border:1px solid var(--c-rule);border-radius:var(--r-ctl);color:var(--c-ink2)}
+/* type: one UI face, numbers in tabular figures, labels untracked */
+.lbl,.stat .lbl,.cat,.info dt,.colh .lbl{font-family:var(--f-ui);font-weight:500;font-size:12px;letter-spacing:0;text-transform:none;color:var(--c-ink2)}
+.cat{color:var(--c-ink);font-weight:600;font-size:12.5px;margin-top:14px}
+.btn,.tabs button,.ab button,.tog,.tag,.mini,.pill,.tgl,.htile,.hlab,.kick,.blk .nm,.stageH b,.pname b,.mcard b,.knob .kl,.hknobs .knob .kl,.pwr{letter-spacing:.03em}
+.btn{font-family:var(--f-ui);font-weight:500;font-size:13px;border-radius:var(--r-ctl);background:var(--c-paper3);border-color:var(--c-rule2);min-height:36px;transition:background-color var(--dur-micro) var(--ease),border-color var(--dur-micro) var(--ease),transform 90ms var(--ease)}
+.btn:hover{background:var(--c-paper4);border-color:var(--c-dim)}
+.btn[aria-pressed="true"],.btn.on{background:var(--c-accent);border-color:var(--c-accent);color:var(--c-accent-ink)}
+.btn.acc{background:var(--c-paper3);border-color:var(--c-accent);color:var(--c-accent2)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.blk .sub,.mcard small,.chainhint,.pname small,.hrnote,.info dd{font-size:12px;letter-spacing:0}
+.knob .kl,.knob .kv,.tog,.tag,.mini,.micpos,.pedal .ps,.insrc,.trk .st,.pad .ax,.vncard .k,.vncard .rt,.rtbars .r,.ytsz button,.prow .pl small,.scale,.jacks .h,.sw .l{font-size:12px}
+.brand small,.badge small,.sw .st{font-size:11px}
+.num,.v,.kv,.hout b,.hknobs .knob .kv,#hpTxt{font-variant-numeric:tabular-nums}
+.pname b,.stageH b,.mcard b,.blk .nm{font-family:var(--f-ui);font-weight:600}
+/* status lights: colour only, no halo */
+.led.lit{background:var(--c-accent);box-shadow:none}
+.led.grn.lit{background:var(--ok);box-shadow:none}
+.dot.on{background:var(--ok);box-shadow:none}
+.tscale i.in{box-shadow:none}
+/* chain blocks */
+.blk{background:var(--c-paper3);border-color:var(--c-rule2);border-radius:10px;transition:transform var(--dur-short) var(--ease),border-color var(--dur-micro) var(--ease)}
+.blk.on,.blk[aria-pressed="true"]{box-shadow:none}
+.blk[aria-selected="true"]{border-color:var(--c-accent);background:var(--c-paper4)}
+.blk.drag{box-shadow:0 1px 2px rgba(20,14,8,.4);border-color:var(--c-accent2)}
+.mcard{border-radius:var(--r-ctl)}
+.mcard:hover{background:var(--c-paper3)}
+.mcard[aria-pressed="true"]{background:var(--c-paper3);border-color:var(--c-accent)}
+/* ---------- AMP home ---------- */
+.kick{font-weight:400;font-size:13px;color:var(--c-ink2)}
+.htitle{font-weight:300;color:var(--c-ink);text-shadow:none;letter-spacing:.01em}
+.htitle span,.hknobs .knob{animation-name:rise3}
+@keyframes rise3{from{opacity:0;transform:translateY(.3em)}}
+.hrule{background:var(--c-accent);opacity:1}
+.hdesc{font-weight:400;color:var(--c-ink2)}
+.hmeta{color:var(--c-dim)}
+.pill{border-radius:var(--r-ctl);border:1px solid var(--c-rule2);background:var(--c-paper3);color:var(--c-ink);min-height:48px;transition:background-color var(--dur-micro) var(--ease),transform 90ms var(--ease)}
+.pill:hover{background:var(--c-paper4);transform:none;box-shadow:none}
+.pill:active{transform:scale(.98)}
+.pill[aria-pressed="true"]{background:var(--c-accent);border-color:var(--c-accent);color:var(--c-accent-ink);box-shadow:none}
+.pill.ghost{background:none;border-color:var(--c-rule2)}
+/* the arch only glows while there is signal */
+.arch{background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.42) 50%,rgba(255,255,255,.04));box-shadow:0 0 calc(var(--lv)*70px) rgba(255,255,255,calc(var(--lv)*.55))}
+.arch i{opacity:calc(var(--lv)*.8)}
+.hamp{animation:none;filter:drop-shadow(0 18px 22px rgba(10,6,3,.5))}
+.hamp.swap{animation:swapIn .42s var(--ease-enter)}
+.hfloor{animation:none}
+.mnav{width:44px;height:44px;border-color:var(--c-rule2);background:var(--c-paper3);color:var(--c-ink);opacity:.85}
+.hdots{gap:0}
+.hdots button{position:relative;width:24px;height:24px;background:none;border-radius:0}
+.hdots button::after{content:"";position:absolute;left:8px;right:8px;top:10px;height:4px;border-radius:2px;background:var(--c-rule2)}
+.hdots button[aria-pressed="true"]{width:40px;background:none}
+.hdots button[aria-pressed="true"]::after{background:var(--c-ink)}
+.tgl{border-radius:var(--r-ctl);border:1px solid var(--c-rule2);background:var(--c-paper3);color:var(--c-ink2);font-family:var(--f-ui);font-weight:500;font-size:12px;min-height:32px;padding:4px 14px;transition:background-color var(--dur-micro) var(--ease),color var(--dur-micro) var(--ease),border-color var(--dur-micro) var(--ease)}
+.tgl[aria-pressed="true"]{background:var(--c-accent);border-color:var(--c-accent);color:var(--c-accent-ink);box-shadow:none}
+.hknobs .knob .kl{font-weight:500;font-size:13px;color:var(--c-ink2)}
+.hknobs .knob .ring{background:radial-gradient(circle at 50% 40%,var(--c-paper4),var(--c-paper2) 70%);box-shadow:inset 0 0 0 1px var(--c-rule2)}
+.hknobs .knob .arc path:first-child{stroke:var(--c-rule)}
+.hknobs .knob .va{stroke:var(--c-accent);filter:none}
+.hknobs .knob .cap{background:radial-gradient(circle at 45% 35%,#4a443e,#2a2622);box-shadow:inset 0 0 0 1px rgba(242,237,232,.12)}
+.hknobs .knob .cap::after{background:var(--c-ink)}
+.hknobs .knob .kv{font-weight:400;font-size:22px;color:var(--c-ink)}
+.hknobs .knob:focus-visible .ring{outline:2px solid var(--c-accent2);outline-offset:6px}
+/* chain dock */
+.hline{background:var(--c-rule2)}
+.hnode{background:var(--c-paper3);border:1px solid var(--c-rule2);color:var(--c-ink);transition:transform var(--dur-short) var(--ease)}
+.hnode[aria-pressed="true"]{box-shadow:0 0 0 2px var(--c-accent)}
+.hlab{color:var(--c-ink2)}
+.htile{color:var(--c-ink2)}
+.htile .tb{border-radius:12px;background:var(--c-paper3);border:1px solid var(--c-rule2);box-shadow:none;transition:transform var(--dur-short) var(--ease),background-color var(--dur-micro) var(--ease),border-color var(--dur-micro) var(--ease)}
+.htile[aria-pressed="true"] .tb{width:80px;height:62px;background:var(--c-accent);border-color:var(--c-accent);color:var(--c-accent-ink);box-shadow:none;transform:scale(1.1)}
+.htile[aria-pressed="true"]{color:var(--c-ink);font-weight:600}
+.htile.lit .led{background:var(--c-accent2);box-shadow:none}
+.hout b{color:var(--c-ink)}
+.hmeter span{background:var(--c-rule)}
+.hmeter i{background:linear-gradient(0deg,var(--c-accent),var(--c-accent2) 80%,var(--c-ink))}
+@media (min-width:761px) and (max-width:1180px){ .htile[aria-pressed="true"] .tb{width:60px;height:50px} }
+@media (max-width:760px){ .rail{background:var(--c-paper2);backdrop-filter:none;-webkit-backdrop-filter:none;border-top:1px solid var(--c-rule)} .rail button{font-size:12px} .htile[aria-pressed="true"] .tb{width:70px;height:56px} }
+/* reduced motion: everything rests at its end state */
+@media (prefers-reduced-motion:reduce){ .hline .flow{animation:none;opacity:0} }
+.top.box{background:none;border:0}
+.knob.amp .kl{font-size:11px;letter-spacing:0}
+.btn.acc{border-color:var(--c-rule2)}
 
 /* ===== iPad / touch layer ===== */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -971,6 +1104,72 @@ body{overflow:hidden}
 @media (orientation:landscape) and (min-width:1300px) and (min-height:960px){ .hamp{--w:min(440px,30vw)} .hamp.combo{--w:min(360px,25vw)} }
 /* portrait: all 8 chain tiles fit next to IN and OUT without sideways scrolling */
 @media (orientation:portrait) and (max-width:1100px){ .htiles{gap:4px} .htile{min-width:58px} .htile .tb,.htile[aria-pressed="true"] .tb{width:58px;height:50px} .hout{min-width:96px} }
+/* ===================================================================
+   MONO v3 (2026-12-02): design-guide pass for the iPad skin.
+   Keeps the monochrome HUD identity; removes what the guide flags:
+   tiny tracked labels, decorative dot / brackets / slashes, idle loops,
+   static glows, pure white. Light follows the output level only.
+   =================================================================== */
+:root{
+  --ink:#edebe6; --ink2:#c4c2bd; --dim2:#8f8d88;
+  --text:var(--ink); --muted:var(--ink2); --dim:var(--dim2);
+  --fill:#e9e7e2; --fill-ink:#0d0d0c;
+  --orange:var(--fill); --orange2:var(--ink);
+}
+body{background:#0a0a09}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* no idle loops: grain and orbit rings stand still */
+.grain{animation:none}
+.bgfx::after,.arch::before,.arch::after,.arch i{animation:none}
+.arch i::after{box-shadow:none;background:var(--ink2)}
+/* glows only where they mean signal (arch, lamp); everything else flat */
+.rlogo{filter:none;color:var(--ink)}
+.rail button[aria-selected="true"] .ri{box-shadow:none;border-color:var(--ink)}
+.rail button[aria-selected="true"] .rl::before{content:none}
+.top .btn[aria-pressed="true"],.pwr[aria-pressed="true"],.btn[aria-pressed="true"],.btn.acc[aria-pressed="true"],.pill[aria-pressed="true"],.tgl[aria-pressed="true"]{background:var(--fill);color:var(--fill-ink);border-color:var(--fill);box-shadow:none}
+.blk.on,.blk[aria-pressed="true"]{box-shadow:none}
+.htitle{text-shadow:none}
+.hknobs .knob .va{filter:none;stroke:var(--ink)}
+.hknobs .knob .cap::after{box-shadow:none;background:var(--ink)}
+.hnode[aria-pressed="true"]{box-shadow:0 0 0 2px var(--ink)}
+.dot.on{background:var(--ink);box-shadow:none}
+.htile[aria-pressed="true"] .tb{background:var(--fill);color:var(--fill-ink);border-color:var(--fill);box-shadow:none}
+.htile.lit .led{background:var(--ink);box-shadow:none}
+.hdots button[aria-pressed="true"]::after{box-shadow:none;background:var(--ink)}
+.led.lit,.led.grn.lit{box-shadow:none}
+/* template punctuation off: brackets, slashes */
+.top .btn.ghost::before,.top .btn.ghost::after,.pill.ghost::before,.pill.ghost::after{content:none}
+.msg::before{content:none}
+.msg{padding-left:20px}
+/* type: UI face for labels and controls, mono only for figures and readouts;
+   functional text 12px or more, tracking 0.04em or less */
+.rail button{font-family:var(--f-hero);font-size:12px;letter-spacing:.04em;color:var(--ink2)}
+.rail button[aria-selected="true"]{color:var(--ink)}
+.top .btn,.top .pwr,.pwr{font-family:var(--f-hero);font-size:13px;letter-spacing:.04em;font-weight:500}
+#hpTxt{font-size:13px;letter-spacing:.06em}
+.lbl,.stat .lbl{font-family:var(--f-hero)!important;font-size:12px;letter-spacing:0!important;text-transform:none;font-weight:500}
+.kick,.hrhd .kick{font-family:var(--f-hero)!important;font-size:12px!important;letter-spacing:.04em!important;color:var(--ink2)!important}
+.hidx{font-size:12px;letter-spacing:.04em}
+.hidx b{color:var(--ink)}
+.hmeta{font-family:var(--f-hero);font-size:12px;letter-spacing:.02em;color:var(--dim2)}
+.hdesc{color:var(--ink2)}
+.pill,.pill.ghost{font-family:var(--f-hero);font-size:14px;letter-spacing:.04em;font-weight:500}
+.tgl{font-family:var(--f-hero);font-size:12px;letter-spacing:.04em;min-height:44px;padding:0 16px}
+.hknobs .knob .kl{font-family:var(--f-hero);font-size:13px;letter-spacing:.04em;color:var(--ink2)}
+.hlab,.htile{font-family:var(--f-hero);font-size:12px;letter-spacing:.04em}
+.htile[aria-pressed="true"]{color:var(--ink);font-weight:600}
+.hud{font-size:11px;letter-spacing:.04em}
+.hud .t b{color:var(--ink)}
+.hrnote{font-size:12px}
+.msg{font-size:14px}
+.blk .nm,.blk .sub,.mcard small,.cat{letter-spacing:.03em}
+.qmenu button{font-size:14px}
+/* touch: 44px targets */
+.hdots button{width:36px;height:36px}
+.hdots button::after{top:17px}
+.hdots button[aria-pressed="true"]{width:48px}
+.top .btn,.hamb,.pwr,.top .pwr{min-height:44px}
+@media (orientation:portrait) and (max-width:1100px){ .rail button{font-size:11px;letter-spacing:.02em} }
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="hgrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#989898"/><stop offset="1" stop-color="#d3d3d3"/></linearGradient></defs></svg>
 
